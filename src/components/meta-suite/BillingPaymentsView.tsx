@@ -328,12 +328,14 @@ export function BillingPaymentsView({
   }, [activeCurrency, calcDailyBudget, calcDays, customTax]);
 
   const sym = currencySym(activeCurrency);
-  const prepList =
-    guideLanguage === 'bn'
-      ? regionGuide.prepChecklistBn
-      : guideLanguage === 'hi'
-        ? regionGuide.prepChecklistHi
-        : regionGuide.prepChecklistEn;
+  const prepList = regionGuide.prepChecklistEn.map((enItem, idx) =>
+    tr(
+      guideLanguage,
+      regionGuide.prepChecklistBn[idx] ?? enItem,
+      regionGuide.prepChecklistHi[idx] ?? enItem,
+      enItem
+    )
+  );
 
   return (
     <div className="space-y-6">

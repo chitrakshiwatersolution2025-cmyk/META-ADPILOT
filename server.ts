@@ -44,6 +44,10 @@ const FALLBACK_MODEL = 'gemini-3.5-flash-lite';
 const LIVE_VOICE_MODEL = 'gemini-4-live';
 const TRANSCRIBE_MODEL = 'gemini-3.5-transcribe';
 
+process.on('unhandledRejection', (reason) => {
+  console.error('[AdPilot server] Handled background rejection:', reason);
+});
+
 const ttsCache = new Map<string, string>();
 const inFlightTts = new Map<string, Promise<string>>();
 const MAX_TTS_CACHE = 240;
@@ -144,6 +148,9 @@ async function synthesizeNaturalVoiceWithLive(text: string, langKey: GuideLangua
       };
     });
 
+    // Prevent Node unhandledRejection if socket errors after timeout
+    donePromise.catch(() => {});
+
     const session = await liveAi.live.connect({
       model: LIVE_VOICE_MODEL,
       config: {
@@ -191,6 +198,7 @@ async function synthesizeNaturalVoiceWithLive(text: string, langKey: GuideLangua
         if (timeoutId) clearTimeout(timeoutId);
       });
     } finally {
+      resolved = true;
       try {
         session.close();
       } catch {
@@ -689,6 +697,7 @@ AVAILABLE OPTIONS (pick exact IDs):
    - "local_daily_pacing": Best for tight daily budgets (< INR 800, < BDT 1000, < USD 15) or first-time local advertisers
    - "abo_test_cbo_scale": Best for moderate/growth budgets testing multiple creatives before scaling winners
    - "advantage_cbo_consolidated": Best for larger budgets / streamlined Advantage+ scaling
+   - "super_burst_flash_scale": Best for 3-5 day flash sales, festival offers, product launches, or high-velocity Reach Planner bursts
 3. aspectRatios (pick 2 most impactful):
    - "9:16_reels" (1080×1920 Reels & Stories video)
    - "4:5_feed" (1080×1350 Vertical Feed image/video)
@@ -1344,6 +1353,137 @@ Generate spokenAdvice, suggestedText, and 2 alternatives.`;
 
       const transcript = (response.text ?? '').trim();
       res.json({ transcript });
+    } catch (err) {
+      const formatted = formatGeminiError(err);
+      res.status(formatted.status).json({ error: formatted.message });
+    }
+  });
+
+  const uiTranslationCache = new Map<string, string>();
+  const MAX_UI_TRANSLATION_CACHE = 6000;
+
+  app.post('/api/agent/translate-batch', async (req, res) => {
+    try {
+      const { targetLanguage, texts } = req.body as {
+        targetLanguage?: string;
+        texts?: unknown;
+      };
+
+      const lang = normalizeGuideLanguage(targetLanguage);
+      if (!Array.isArray(texts) || texts.length === 0) {
+        res.json({ translations: {} });
+        return;
+      }
+
+      const uniqueTexts: string[] = [];
+      const seen = new Set<string>();
+      for (const raw of texts) {
+        if (typeof raw !== 'string') continue;
+        const trimmed = raw.trim();
+        if (!trimmed || trimmed.length > 1500 || seen.has(trimmed)) continue;
+        seen.add(trimmed);
+        uniqueTexts.push(trimmed);
+        if (uniqueTexts.length >= 80) break;
+      }
+
+      if (uniqueTexts.length === 0) {
+        res.json({ translations: {} });
+        return;
+      }
+
+      const translations: Record<string, string> = {};
+      if (lang === 'en') {
+        for (const t of uniqueTexts) translations[t] = t;
+        res.json({ translations });
+        return;
+      }
+
+      const missing: string[] = [];
+      for (const src of uniqueTexts) {
+        const hit = uiTranslationCache.get(`${lang}::${src}`);
+        if (hit) {
+          translations[src] = hit;
+        } else {
+          missing.push(src);
+        }
+      }
+
+      if (missing.length === 0) {
+        res.json({ translations });
+        return;
+      }
+
+      const ai = createAiClient();
+      const targetInstruction = getLanguagePromptInstruction(lang);
+
+      const batchSchema = {
+        type: Type.OBJECT,
+        properties: {
+          items: {
+            type: Type.ARRAY,
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                i: { type: Type.INTEGER },
+                t: { type: Type.STRING },
+              },
+              required: ['i', 't'],
+            },
+          },
+        },
+        required: ['items'],
+      };
+
+      const indexedInput = missing.map((text, idx) => ({ i: idx, s: text }));
+      const systemInstruction = `You are a professional UI and voice-script localizer for AdPilot, a Meta Ads guided assistant.
+Translate every string "s" into ${targetInstruction}.
+CRITICAL RULES:
+1. Return an item for EVERY index "i" from 0 to ${missing.length - 1}, with "t" containing the natural, idiomatic translation in the native script of the target language.
+2. Keep official Meta Ads Manager button/feature names recognizable (e.g., Meta Ads Manager, Ads Reporting, Custom Audience, Lookalike, Advantage+, Campaign, Ad Set, CPC, CPL, CTR, CPM, CSV, 2FA, WhatsApp, Facebook, Instagram, Pixel, GSTIN, BIN) where helpful, while translating ALL explanations, headings, instructions, labels, and spoken sentences completely into the target language.
+3. Preserve placeholders, numbers, punctuation style, and conciseness suitable for UI buttons/labels or natural voice speech. Never wrap answers in extra quotes or markdown.`;
+
+      const response = await generateWithRetry(
+        ai,
+        {
+          contents: `Translate these ${missing.length} UI/voice strings into ${targetInstruction}:\n${JSON.stringify(indexedInput)}`,
+          config: {
+            systemInstruction,
+            responseMimeType: 'application/json',
+            responseSchema: batchSchema,
+          },
+        },
+        { preferFast: true, timeoutMs: 22000 }
+      );
+
+      const rawText = (response.text ?? '').trim();
+      if (rawText) {
+        const parsed = JSON.parse(rawText) as {
+          items?: Array<{ i?: number; t?: string }>;
+        };
+        if (Array.isArray(parsed.items)) {
+          for (const entry of parsed.items) {
+            if (
+              typeof entry?.i === 'number' &&
+              entry.i >= 0 &&
+              entry.i < missing.length &&
+              typeof entry.t === 'string' &&
+              entry.t.trim().length > 0
+            ) {
+              const sourceText = missing[entry.i];
+              const translatedText = entry.t.trim();
+              translations[sourceText] = translatedText;
+
+              if (uiTranslationCache.size >= MAX_UI_TRANSLATION_CACHE) {
+                const oldestKey = uiTranslationCache.keys().next().value;
+                if (oldestKey) uiTranslationCache.delete(oldestKey);
+              }
+              uiTranslationCache.set(`${lang}::${sourceText}`, translatedText);
+            }
+          }
+        }
+      }
+
+      res.json({ translations });
     } catch (err) {
       const formatted = formatGeminiError(err);
       res.status(formatted.status).json({ error: formatted.message });

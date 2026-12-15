@@ -123,8 +123,7 @@ export function LeadIntelligenceCharts({
             {categoryRows.map((row) => {
               const pct = totalCategorized > 0 ? (row.count / totalCategorized) * 100 : 0;
               const labelObj = LEAD_CATEGORY_LABELS[row.key];
-              const label =
-                guideLanguage === 'bn' ? labelObj.bn : guideLanguage === 'hi' ? labelObj.hi : labelObj.en;
+              const label = L(labelObj.bn, labelObj.hi, labelObj.en);
               return (
                 <div key={row.key}>
                   <div className="mb-1 flex items-center justify-between text-xs">

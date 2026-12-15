@@ -152,24 +152,23 @@ export function AgentCopilotSidebar({
             'ऐड्स रिपोर्टिंग और प्रदर्शन ऑडिट गाइड',
             'Ads Reporting & CPC/CPL Audit Guide'
           ),
-          whatToDo:
-            guideLanguage === 'bn'
-              ? [
-                  'আসল Meta Ads Manager → All tools (☰) → Ads Reporting → "+ Create report" খুলুন।',
-                  'ধাপ ১-এর ১০টি জরুরি কলাম (Spend, Impressions, Frequency, Link clicks, CTR, CPC, CPM, Results, Cost per result) টিক দিয়ে CSV ডাউনলোড করুন।',
-                  'ধাপ ২-এ CSV আপলোড বা হাতে সংখ্যা বসান—এজেন্ট সাথে সাথেই কোনটা উইনার আর কোনটা বন্ধ করতে হবে তা দেখাবে।',
-                ]
-              : guideLanguage === 'hi'
-                ? [
-                    'असली Meta Ads Manager → All tools (☰) → Ads Reporting → "+ Create report" खोलें।',
-                    'चरण 1 के 10 ज़रूरी कॉलम (Spend, CPC, CPL, CTR, Frequency, Results) टिक करके CSV एक्सपोर्ट करें।',
-                    'चरण 2 में CSV अपलोड करें—एजेंट तुरंत बताएगा कि कौन सा ऐड बंद करें और किसे स्केल करें।',
-                  ]
-                : [
-                    'Open real Meta Ads Manager → All tools (☰) → Ads Reporting → "+ Create report".',
-                    'Tick the 10 required Breakdowns & Metrics (Spend, CPC, CPL, CTR, CPM, Frequency, Results) and export CSV.',
-                    'Upload the CSV in Step 2 to see exact Scale, Pause, Refresh Creative, or Fix Offer actions.',
-                  ],
+          whatToDo: [
+            L(
+              'আসল Meta Ads Manager → All tools (☰) → Ads Reporting → "+ Create report" খুলুন।',
+              'असली Meta Ads Manager → All tools (☰) → Ads Reporting → "+ Create report" खोलें।',
+              'Open real Meta Ads Manager → All tools (☰) → Ads Reporting → "+ Create report".'
+            ),
+            L(
+              'ধাপ ১-এর ১০টি জরুরি কলাম (Spend, Impressions, Frequency, Link clicks, CTR, CPC, CPM, Results, Cost per result) টিক দিয়ে CSV ডাউনলোড করুন।',
+              'चरण 1 के 10 ज़रूरी कॉलम (Spend, CPC, CPL, CTR, Frequency, Results) टिक करके CSV एक्सपोर्ट करें।',
+              'Tick the 10 required Breakdowns & Metrics (Spend, CPC, CPL, CTR, CPM, Frequency, Results) and export CSV.'
+            ),
+            L(
+              'ধাপ ২-এ CSV আপলোড বা হাতে সংখ্যা বসান—এজেন্ট সাথে সাথেই কোনটা উইনার আর কোনটা বন্ধ করতে হবে তা দেখাবে।',
+              'चरण 2 में CSV अपलोड करें—एजेंट तुरंत बताएगा कि कौन सा ऐड बंद करें और किसे स्केल करें।',
+              'Upload the CSV in Step 2 to see exact Scale, Pause, Refresh Creative, or Fix Offer actions.'
+            ),
+          ],
           whereInMeta: 'Meta Ads Manager > All tools (☰) > Ads Reporting > + Create report',
           beginnerMistakeToAvoid: L(
             'শুধু Campaign-লেভেল রিপোর্ট দেখলে বোঝা যায় না কোন ছবি বা ভিডিওটা ভালো চলছে—সবসময় Breakdown-এ "Ad name" টিক রাখবেন।',
@@ -185,29 +184,60 @@ export function AgentCopilotSidebar({
             'कस्टम और लुकअलाइक ऑडियंस गाइड',
             'Custom & Lookalike Audiences Guide'
           ),
-          whatToDo:
-            guideLanguage === 'bn'
-              ? [
-                  'ওয়েবসাইট না থাকলেও আগে "Facebook Page Engagers (30d)" এবং "Video 50% Viewers (30d)" অডিয়েন্স বানান।',
-                  'বাম পাশের কার্ড থেকে সোর্স বেছে নিয়ে কপি-রেডি নামটি কপি করুন।',
-                  'আসল Meta Audiences-এ গিয়ে ধাপগুলো অনুসরণ করে অডিয়েন্স বানিয়ে Ad Set-এ যুক্ত বা Exclude করুন।',
-                ]
-              : guideLanguage === 'hi'
-                ? [
-                    'बिना वेबसाइट के भी पहले "Facebook Page Engagers (30d)" और "Video 50% Viewers (30d)" बनाएं।',
-                    'ऊपर दिए कॉपी-रेडी नाम को कॉपी करें और असली Meta Audiences में पेस्ट करें।',
-                    'बनने के बाद Retargeting Ad Set में Include करें या पुराने ग्राहकों को Exclude करें।',
-                  ]
-                : [
-                    'Start with Facebook Page Engagers (30d) and Video 50% Viewers (30d) — no website required.',
-                    'Copy the generated Meta Audience Name and follow the numbered clicks inside real Meta Audiences.',
-                    'Use warm audiences for retargeting and exclude past buyers/form submitters from cold campaigns.',
-                  ],
+          whatToDo: [
+            L(
+              'ওয়েবসাইট না থাকলেও আগে "Facebook Page Engagers (30d)" এবং "Video 50% Viewers (30d)" অডিয়েন্স বানান।',
+              'बिना वेबसाइट के भी पहले "Facebook Page Engagers (30d)" और "Video 50% Viewers (30d)" बनाएं।',
+              'Start with Facebook Page Engagers (30d) and Video 50% Viewers (30d) — no website required.'
+            ),
+            L(
+              'বাম পাশের কার্ড থেকে সোর্স বেছে নিয়ে কপি-রেডি নামটি কপি করুন।',
+              'ऊपर दिए कॉपी-रेडी नाम को कॉपी करें और असली Meta Audiences में पेस्ट करें।',
+              'Copy the generated Meta Audience Name and follow the numbered clicks inside real Meta Audiences.'
+            ),
+            L(
+              'আসল Meta Audiences-এ গিয়ে ধাপগুলো অনুসরণ করে অডিয়েন্স বানিয়ে Ad Set-এ যুক্ত বা Exclude করুন।',
+              'बनने के बाद Retargeting Ad Set में Include करें या पुराने ग्राहकों को Exclude करें।',
+              'Use warm audiences for retargeting and exclude past buyers/form submitters from cold campaigns.'
+            ),
+          ],
           whereInMeta: 'Meta Ads Manager > All tools (☰) > Audiences > Create audience',
           beginnerMistakeToAvoid: L(
             'আগের ক্রেতা বা যারা আগেই ফর্ম সাবমিট করেছে তাদের Exclude না করলে একই মানুষ বারবার লিড দিয়ে বাজেট নষ্ট করবে।',
             'पुराने ग्राहकों या फॉर्म भर चुके लोगों को Exclude न करने पर एक ही व्यक्ति पर बार-बार बजट खर्च होता है।',
             'Forgetting to exclude existing buyers or form submitters causes you to pay twice for the exact same person.'
+          ),
+        };
+      }
+      if (suiteTab === 'reach_planner') {
+        return {
+          headline: L(
+            'রিচ প্ল্যানার — অ্যাডস সুপার বার্স্ট গাইড',
+            'रीच प्लानर — ऐड्स सुपर बर्स्ट गाइड',
+            'Reach Planner — Ads Super Burst Guide'
+          ),
+          whatToDo: [
+            L(
+              'সবুজ "+ Create plan" বাটনে ক্লিক করে ৩-দিন বা ৫-দিনের Ads Super Burst টেমপ্লেট বেছে নিন।',
+              'हरे "+ Create plan" बटन पर क्लिक करके 3-दिन या 5-दिन का Ads Super Burst प्रीसेट चुनें।',
+              'Click green "+ Create plan" and pick a 3-day or 5-day Ads Super Burst preset.'
+            ),
+            L(
+              'মোট বাজেট, অডিয়েন্স সাইজ ও ফ্রিকোয়েন্সি ক্যাপ মিলিয়ে Super Burst বনাম Balanced বনাম Evergreen তুলনা করুন।',
+              'बजट, ऑडियंस साइज़ और फ्रीक्वेंसी कैप डालकर Super Burst बनाम Balanced और Evergreen की तुलना करें।',
+              'Compare Super Burst vs Balanced vs Evergreen reach, CPM, and saturation % before spending.'
+            ),
+            L(
+              'প্ল্যান সেভ করুন এবং আসল business.facebook.com/latest/reach_planner/-এ একই সেটিংস কপি করে বুক বা লঞ্চ করুন।',
+              'प्लान सेव करें और असली Meta Reach Planner में यही सेटिंग्स कॉपी करके लॉन्च करें।',
+              'Save the plan, copy the booking sheet, and follow the 6 steps inside real Meta Reach Planner.'
+            ),
+          ],
+          whereInMeta: 'Meta Business Suite > Reach Planner > + Create plan',
+          beginnerMistakeToAvoid: L(
+            'ছোট অডিয়েন্সে বড় বাজেটের Super Burst চালালে ফ্রিকোয়েন্সি ৩.৬+ হয়ে অ্যাড ফ্যাটিগ হয়—অন্তত ৩টি আলাদা ক্রিয়েটিভ (Reels + Feed + Proof) ব্যবহার করুন।',
+            'छोटे ऑडियंस पर बड़े Super Burst से फ्रीक्वेंसी 3.6+ हो जाती है—हमेशा 3 अलग क्रिएटिव (Reels + Feed + Proof) साथ चलाएं।',
+            'Running a heavy Super Burst on a tiny audience pushes Frequency above 3.6x—always pair 3 distinct creatives (Reels + Feed + Proof).'
           ),
         };
       }
@@ -218,24 +248,23 @@ export function AgentCopilotSidebar({
             'एडवरटाइजिंग सेटिंग्स सेटअप गाइड',
             'Advertising Settings Checklist Guide'
           ),
-          whatToDo:
-            guideLanguage === 'bn'
-              ? [
-                  'প্রথম অ্যাড চালানোর আগেই Ad Account-এর Currency ও Time Zone ঠিক আছে কিনা যাচাই করুন।',
-                  'Audience Segments-এ Engaged ও Existing Customers যুক্ত করুন এবং Two-Factor Auth (2FA) অন করুন।',
-                  'Advantage+ Creative-এ AI Text Generation নতুন অবস্থায় OFF রাখুন যাতে আপনার অফার না বদলায়।',
-                ]
-              : guideLanguage === 'hi'
-                ? [
-                    'पहला ऐड चलाने से पहले Currency और Time Zone ज़रूर जांचें।',
-                    'Audience Segments सेट करें और Two-Factor Auth (2FA) चालू रखें।',
-                    'Advantage+ Creative में AI Text Generation शुरुआत में OFF रखें।',
-                  ]
-                : [
-                    'Verify Ad Account Currency and Time Zone before spending (locked permanently after 1st ad).',
-                    'Configure Audience Segments (Engaged vs Existing Customers) and enable 2FA security.',
-                    'Review Advantage+ Creative defaults so Meta does not auto-rewrite regional offer text.',
-                  ],
+          whatToDo: [
+            L(
+              'প্রথম অ্যাড চালানোর আগেই Ad Account-এর Currency ও Time Zone ঠিক আছে কিনা যাচাই করুন।',
+              'पहला ऐड चलाने से पहले Currency और Time Zone ज़रूर जांचें।',
+              'Verify Ad Account Currency and Time Zone before spending (locked permanently after 1st ad).'
+            ),
+            L(
+              'Audience Segments-এ Engaged ও Existing Customers যুক্ত করুন এবং Two-Factor Auth (2FA) অন করুন।',
+              'Audience Segments सेट करें और Two-Factor Auth (2FA) चालू रखें।',
+              'Configure Audience Segments (Engaged vs Existing Customers) and enable 2FA security.'
+            ),
+            L(
+              'Advantage+ Creative-এ AI Text Generation নতুন অবস্থায় OFF রাখুন যাতে আপনার অফার না বদলায়।',
+              'Advantage+ Creative में AI Text Generation शुरुआत में OFF रखें।',
+              'Review Advantage+ Creative defaults so Meta does not auto-rewrite regional offer text.'
+            ),
+          ],
           whereInMeta: 'Meta Ads Manager > All tools (☰) > Advertising settings & Ad account settings',
           beginnerMistakeToAvoid: L(
             'কখনোই আপনার ব্যক্তিগত Facebook পাসওয়ার্ড কারো সাথে শেয়ার করবেন না—সর্বদা Ad Account Roles দিয়ে অ্যাক্সেস দিন।',
@@ -250,24 +279,23 @@ export function AgentCopilotSidebar({
           'बिलिंग और पेमेंट्स सुरक्षा गाइड',
           'Billing & Payments Setup Guide'
         ),
-        whatToDo:
-          guideLanguage === 'bn'
-            ? [
-                'উপরে আপনার দেশ (India INR / Bangladesh BDT / Nepal NPR / USD) বেছে নিয়ে সঠিক পেমেন্ট মেথড দেখুন।',
-                'টাকা যোগ করার আগেই Business Info-তে আপনার কোম্পানির নাম ও GSTIN/BIN সেভ করুন।',
-                'ক্যালকুলেটর থেকে পাওয়া Safe Account Spending Limit কপি করে Payment settings-এ বসিয়ে দিন।',
-              ]
-            : guideLanguage === 'hi'
-              ? [
-                  'अपना देश चुनें और सही पेमेंट मेथड (जैसे भारत में UPI Prepaid) देखें।',
-                  'पैसे जोड़ने से पहले Business Info में कंपनी का नाम और GSTIN सेव करें।',
-                  'कैलकुलेटर से Safe Account Spending Limit कॉपी करके Payment settings में सेट करें।',
-                ]
-              : [
-                  'Pick your country/currency above to see the most reliable payment method and tax rules.',
-                  'Fill in Business Info & Tax ID (GSTIN/BIN) BEFORE your first payment.',
-                  'Copy the Safe Account Spending Limit from the calculator and set it in Meta Payment settings.',
-                ],
+        whatToDo: [
+          L(
+            'উপরে আপনার দেশ (India INR / Bangladesh BDT / Nepal NPR / USD) বেছে নিয়ে সঠিক পেমেন্ট মেথড দেখুন।',
+            'अपना देश चुनें और सही पेमेंट मेথड (जैसे भारत में UPI Prepaid) देखें।',
+            'Pick your country/currency above to see the most reliable payment method and tax rules.'
+          ),
+          L(
+            'টাকা যোগ করার আগেই Business Info-তে আপনার কোম্পানির নাম ও GSTIN/BIN সেভ করুন।',
+            'पैसे जोड़ने से पहले Business Info में कंपनी का नाम और GSTIN सेव करें।',
+            'Fill in Business Info & Tax ID (GSTIN/BIN) BEFORE your first payment.'
+          ),
+          L(
+            'ক্যালকুলেটর থেকে পাওয়া Safe Account Spending Limit কপি করে Payment settings-এ বসিয়ে দিন।',
+            'कैलकुलेटर से Safe Account Spending Limit कॉपी करके Payment settings में सेट करें।',
+            'Copy the Safe Account Spending Limit from the calculator and set it in Meta Payment settings.'
+          ),
+        ],
         whereInMeta: 'Meta Ads Manager > All tools (☰) > Billing & payments > Payment settings',
         beginnerMistakeToAvoid: L(
           'Prepaid অ্যাকাউন্টে ব্যালেন্স ০ হয়ে গেলে অ্যাড হঠাৎ বন্ধ হয়ে Learning Phase নষ্ট হয়—সবসময় ৩ দিনের বাফার ব্যালেন্স রাখুন।',
@@ -284,24 +312,23 @@ export function AgentCopilotSidebar({
           'लीड क्वालिटी और सेल्स इंटेलिजेंस गाइड',
           'Lead Quality & Sales Intelligence Guide'
         ),
-        whatToDo:
-          guideLanguage === 'bn'
-            ? [
-                'বাম পাশের "Conversation Audit" ট্যাবে আসল কাস্টমার চ্যাট CSV আপলোড করুন অথবা Meta Page API কানেক্ট করুন।',
-                '"Unit Economics & Creative Audit" ট্যাবে আপনার আসল অ্যাড স্পেন্ড, প্রোডাক্ট খরচ, ডেলিভারি খরচ ও অ্যাডের দাম বসান।',
-                '"Ask AI Manager" ট্যাবে গিয়ে প্রশ্ন করুন—যেমন: কেন সেলস কম হচ্ছে বা ক্যাম্পেইন স্কেল করা নিরাপদ কিনা।',
-              ]
-            : guideLanguage === 'hi'
-              ? [
-                  '"Conversation Audit" टैब में असली कस्टमर चैट CSV अपलोड करें या Meta Page API कनेक्ट करें।',
-                  '"Unit Economics & Creative Audit" टैब में असली ऐड स्पेंड, प्रोडक्ट कॉस्ट और डिलीवरी कॉस्ट दर्ज करें।',
-                  '"Ask Agent" टैब में पूछें कि सेल्स क्यों नहीं बढ़ रही या स्केल करना सुरक्षित है या नहीं।',
-                ]
-              : [
-                  'Upload real customer conversation CSV or connect authorized Meta Page API in the Conversation Audit tab.',
-                  'Enter real Ad Spend, Selling Price, Product Cost, and Delivery Cost in Unit Economics.',
-                  'Switch to Ask Agent to get evidence-based diagnosis and scale/fix recommendations.',
-                ],
+        whatToDo: [
+          L(
+            'বাম পাশের "Conversation Audit" ট্যাবে আসল কাস্টমার চ্যাট CSV আপলোড করুন অথবা Meta Page API কানেক্ট করুন।',
+            '"Conversation Audit" टैब में असली कस्टमर चैट CSV अपलोड करें या Meta Page API कनेक्ट करें।',
+            'Upload real customer conversation CSV or connect authorized Meta Page API in the Conversation Audit tab.'
+          ),
+          L(
+            '"Unit Economics & Creative Audit" ট্যাবে আপনার আসল অ্যাড স্পেন্ড, প্রোডাক্ট খরচ, ডেলিভারি খরচ ও অ্যাডের দাম বসান।',
+            '"Unit Economics & Creative Audit" टैब में असली ऐड स्पेंड, प्रोडक्ट कॉस्ट और डिलीवरी कॉस्ट दर्ज करें।',
+            'Enter real Ad Spend, Selling Price, Product Cost, and Delivery Cost in Unit Economics.'
+          ),
+          L(
+            '"Ask AI Manager" ট্যাবে গিয়ে প্রশ্ন করুন—যেমন: কেন সেলস কম হচ্ছে বা ক্যাম্পেইন স্কেল করা নিরাপদ কিনা।',
+            '"Ask Agent" टैब में पूछें कि सेल्स क्यों नहीं बढ़ रही या स्केल करना सुरक्षित है या नहीं।',
+            'Switch to Ask Agent to get evidence-based diagnosis and scale/fix recommendations.'
+          ),
+        ],
         whereInMeta: 'Lead Quality & Sales Intelligence > Conversation Audit + Unit Economics',
         beginnerMistakeToAvoid: L(
           'শুধু সস্তা মেসেজ (Low Cost Per Message) বা রেভিনিউ দেখে কখনোই বাজেট বাড়াবেন না—প্রথমে কোয়ালিফাইড লিড কনভার্সন ও Net Profit After Ads যাচাই করুন।',
@@ -319,24 +346,23 @@ export function AgentCopilotSidebar({
             'स्टेप 1: हरे "+ Create" बटन पर क्लिक करें',
             'Step 1: Click the green "+ Create" button'
           ),
-          whatToDo:
-            guideLanguage === 'bn'
-              ? [
-                  'পাশের ট্যাবে আপনার আসল adsmanager.facebook.com খুলুন।',
-                  'উপরের বাম দিকে থাকা সবুজ "+ Create" বাটনটি খুঁজে ক্লিক করুন।',
-                  'এখন আমাদের এই ড্যাশবোর্ডেও সবুজ "+ Create" বাটনে ক্লিক করে পরের স্ক্রিন দেখুন।',
-                ]
-              : guideLanguage === 'hi'
-                ? [
-                    'दूसरे टैब में अपना असली adsmanager.facebook.com खोलें।',
-                    'ऊपर बाईं तरफ दिखने वाले हरे "+ Create" बटन पर क्लिक करें।',
-                    'अगली स्क्रीन देखने के लिए यहाँ भी हरे "+ Create" बटन पर क्लिक करें।',
-                  ]
-                : [
-                    'Open your real adsmanager.facebook.com in another browser tab.',
-                    'Locate and click the green "+ Create" button in the Campaigns toolbar.',
-                    'Click "+ Create" on this simulator to advance to the Objective popup.',
-                  ],
+          whatToDo: [
+            L(
+              'পাশের ট্যাবে আপনার আসল adsmanager.facebook.com খুলুন।',
+              'दूसरे टैब में अपना असली adsmanager.facebook.com खोलें।',
+              'Open your real adsmanager.facebook.com in another browser tab.'
+            ),
+            L(
+              'উপরের বাম দিকে থাকা সবুজ "+ Create" বাটনটি খুঁজে ক্লিক করুন।',
+              'ऊपर बाईं तरफ दिखने वाले हरे "+ Create" बटन पर क्लिक करें।',
+              'Locate and click the green "+ Create" button in the Campaigns toolbar.'
+            ),
+            L(
+              'এখন আমাদের এই ড্যাশবোর্ডেও সবুজ "+ Create" বাটনে ক্লিক করে পরের স্ক্রিন দেখুন।',
+              'अगली स्क्रीन देखने के लिए यहाँ भी हरे "+ Create" बटन पर क्लिक करें।',
+              'Click "+ Create" on this simulator to advance to the Objective popup.'
+            ),
+          ],
           whereInMeta: 'Meta Ads Manager > Campaigns tab > Green "+ Create" button',
           beginnerMistakeToAvoid: L(
             'Facebook Page-এর সাধারণ "Boost Post" বাটন ব্যবহার করবেন না—সবসময় Ads Manager-এর "+ Create" থেকেই ক্যাম্পেইন বানাবেন।',
@@ -368,82 +394,117 @@ export function AgentCopilotSidebar({
 
   const refinePresets =
     currentStage === 'ad'
-      ? guideLanguage === 'bn'
-        ? ['আরও আকর্ষণীয় ও ছোট বাংলা কপি দিন', 'জরুরি অফার ও ডিসকাউন্ট যোগ করুন', 'ইংরেজিতে আরও প্রফেশনাল হেডলাইন দিন']
-        : guideLanguage === 'hi'
-          ? ['और आकर्षक व छोटा हिन्दी कॉपी बनाएं', 'डिस्काउंट या अर्जेंसी ऑफर जोड़ें', 'अंग्रेज़ी में प्रोफेशनल हेडलाइन दें']
-          : ['Make Primary Text shorter & punchier', 'Add stronger urgency and offer hook', 'Write a warm storytelling variation']
+      ? [
+          L(
+            'আরও আকর্ষণীয় ও ছোট বাংলা কপি দিন',
+            'और आकर्षक व छोटा हिन्दी कॉपी बनाएं',
+            'Make Primary Text shorter & punchier'
+          ),
+          L(
+            'জরুরি অফার ও ডিসকাউন্ট যোগ করুন',
+            'डिस्काउंट या अर्जेंसी ऑफर जोड़ें',
+            'Add stronger urgency and offer hook'
+          ),
+          L(
+            'ইংরেজিতে আরও প্রফেশনাল হেডলাইন দিন',
+            'अंग्रेज़ी में प्रोफेशनल हेडलाइन दें',
+            'Write a warm storytelling variation'
+          ),
+        ]
       : currentStage === 'adset'
-        ? guideLanguage === 'bn'
-          ? ['আরও লোকাল ও সুনির্দিষ্ট Interest দিন', 'বয়স ও অডিয়েন্স আরও ফোকাসড করুন']
-          : guideLanguage === 'hi'
-            ? ['और लोकल व सटीक Interest कीवर्ड दें', 'उम्र और ऑडियंस को और फोकस करें']
-            : ['Add narrower high-intent buyer interests', 'Focus targeting on local mobile users']
-        : guideLanguage === 'bn'
-          ? ['কম বাজেটে নিরাপদ সেটআপ দিন', 'নামকরণ আরও সহজ বাংলা-ইংরেজিতে দিন']
-          : guideLanguage === 'hi'
-            ? ['कम बजट के लिए सुरक्षित सेटअप दें', 'कैंपेन का नाम और सरल रखें']
-            : ['Optimize for a smaller beginner budget', 'Simplify campaign naming'];
+        ? [
+            L(
+              'আরও লোকাল ও সুনির্দিষ্ট Interest দিন',
+              'और लोकल व सटीक Interest कीवर्ड दें',
+              'Add narrower high-intent buyer interests'
+            ),
+            L(
+              'বয়স ও অডিয়েন্স আরও ফোকাসড করুন',
+              'उम्र और ऑडियंस को और फोकस करें',
+              'Focus targeting on local mobile users'
+            ),
+          ]
+        : [
+            L(
+              'কম বাজেটে নিরাপদ সেটআপ দিন',
+              'कम बजट के लिए सुरक्षित सेटअप दें',
+              'Optimize for a smaller beginner budget'
+            ),
+            L(
+              'নামকরণ আরও সহজ বাংলা-ইংরেজিতে দিন',
+              'कैंपेन का नाम और सरल रखें',
+              'Simplify campaign naming'
+            ),
+          ];
 
   const quickQuestions = suiteTab
-    ? guideLanguage === 'bn'
-      ? [
+    ? [
+        L(
           'আমার জমা দেওয়া Ads Report-এ CPC ও CPL কেমন আছে? কোন অ্যাডটা বন্ধ করবো?',
+          'मेरी Ads Report में CPC और CPL कैसा है? कौन सा ऐड बंद करें?',
+          'How are my CPC & CPL in the submitted Ads Report, and which ad should I pause?'
+        ),
+        L(
           'ওয়েবসাইট ছাড়াই কোন Custom Audience-গুলো বানানো সবচেয়ে ভালো?',
+          'बिना वेबसाइट के सबसे अच्छी Custom Audience कौन सी है?',
+          'Which Custom Audiences should I create first without a website?'
+        ),
+        L(
+          '৩–৫ দিনের Ads Super Burst-এ আমার বাজেট ও ফ্রিকোয়েন্সি ক্যাপ কত রাখা সবচেয়ে ভালো?',
+          '3–5 दिन के Ads Super Burst में कितना बजट और फ्रीक्वेंसी कैप सबसे अच्छा रहेगा?',
+          'What is the ideal budget and frequency cap for a 3–5 day Ads Super Burst in Reach Planner?'
+        ),
+        L(
           'Advertising Settings-এ Advantage+ Creative কি ON রাখা উচিত?',
+          'Advertising Settings में Advantage+ Creative ON रखें या OFF?',
+          'Should I keep Advantage+ Creative enhancements ON in Advertising Settings?'
+        ),
+        L(
           'Billing & Payments-এ GST/VAT ও Account Spending Limit কত দেবো?',
-        ]
-      : guideLanguage === 'hi'
-        ? [
-            'मेरी Ads Report में CPC और CPL कैसा है? कौन सा ऐड बंद करें?',
-            'बिना वेबसाइट के सबसे अच्छी Custom Audience कौन सी है?',
-            'Advertising Settings में Advantage+ Creative ON रखें या OFF?',
-            'Billing & Payments में GST और Account Spending Limit कितना रखें?',
-          ]
-        : [
-            'How are my CPC & CPL in the submitted Ads Report, and which ad should I pause?',
-            'Which Custom Audiences should I create first without a website?',
-            'Should I keep Advantage+ Creative enhancements ON in Advertising Settings?',
-            'How should I configure Billing, GST/VAT, and my Account Spending Limit?',
-          ]
+          'Billing & Payments में GST और Account Spending Limit कितना रखें?',
+          'How should I configure Billing, GST/VAT, and my Account Spending Limit?'
+        ),
+      ]
     : isIntelligenceMode
-    ? guideLanguage === 'bn'
       ? [
-          'মেসেজ বেশি এলেও কেন সেলস হচ্ছে না?',
-          'আমার প্রকৃত কাস্টমার অ্যাকুইজিশন কস্ট (CAC) ও নিট প্রফিট কত?',
-          'কোন অ্যাড বা ক্যাম্পেইন এখন স্কেল করা নিরাপদ?',
-          'আমার অ্যাড ক্রিয়েটিভ কি ভুল দাম বা ভুল অডিয়েন্স আকর্ষণ করছে?',
-        ]
-      : guideLanguage === 'hi'
-        ? [
+          L(
+            'মেসেজ বেশি এলেও কেন সেলস হচ্ছে না?',
             'मैसेज ज़्यादा आ रहे हैं लेकिन सेल्स क्यों नहीं हो रही?',
+            'Why am I getting messages without sales?'
+          ),
+          L(
+            'আমার প্রকৃত কাস্টমার অ্যাকুইজিশন কস্ট (CAC) ও নিট প্রফিট কত?',
             'मेरा असली CAC और नेट प्रॉफिट क्या है?',
+            'What is my real customer acquisition cost and net profit?'
+          ),
+          L(
+            'কোন অ্যাড বা ক্যাম্পেইন এখন স্কেল করা নিরাপদ?',
             'क्या अभी कैंपेन स्केल करना सुरक्षित है?',
+            'Should I scale this campaign now or fix lead quality first?'
+          ),
+          L(
+            'আমার অ্যাড ক্রিয়েটিভ কি ভুল দাম বা ভুল অডিয়েন্স আকর্ষণ করছে?',
             'क्या मेरा ऐड क्रिएटिव गलत ऑडियंस ला रहा है?',
-          ]
-        : [
-            'Why am I getting messages without sales?',
-            'What is my real customer acquisition cost and net profit?',
-            'Should I scale this campaign now or fix lead quality first?',
-            'Is my ad creative attracting the wrong price segment?',
-          ]
-    : guideLanguage === 'bn'
-      ? [
-          'আমার ওয়েবসাইট নেই, তাহলে কীভাবে অ্যাড চালাবো?',
-          'এই স্ক্রিনে কোন সেটিংস একদম বদলাবো না?',
-          'দৈনিক বাজেট কত টাকা দিয়ে শুরু করা নিরাপদ?',
+            'Is my ad creative attracting the wrong price segment?'
+          ),
         ]
-      : guideLanguage === 'hi'
-        ? [
+      : [
+          L(
+            'আমার ওয়েবসাইট নেই, তাহলে কীভাবে অ্যাড চালাবো?',
             'मेरी वेबसाइट नहीं है, तो ऐड कैसे चलाऊं?',
+            'What if I do not have a website yet?'
+          ),
+          L(
+            'এই স্ক্রিনে কোন সেটিংস একদম বদলাবো না?',
             'इस स्क्रीन पर कौन सी सेटिंग्स नहीं बदलनी चाहिए?',
+            'Which default settings should I leave untouched here?'
+          ),
+          L(
+            'দৈনিক বাজেট কত টাকা দিয়ে শুরু করা নিরাপদ?',
             'शुरुआत में रोज़ाना कितना बजट रखना सुरक्षित है?',
-          ]
-        : [
-            'What if I do not have a website yet?',
-            'Which default settings should I leave untouched here?',
-            'How many days should I wait before judging results?',
-          ];
+            'How many days should I wait before judging results?'
+          ),
+        ];
 
   const handleRefineSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

@@ -1,6 +1,80 @@
-import type { CurrencyCode } from './campaign';
+import type { CurrencyCode, MetaObjectiveId } from './campaign';
 
-export type MetaSuiteTab = 'reporting' | 'audiences' | 'settings' | 'billing';
+export type MetaSuiteTab = 'reporting' | 'audiences' | 'reach_planner' | 'settings' | 'billing';
+
+export type ReachBurstMode = 'super_burst' | 'balanced' | 'evergreen';
+export type ReachBuyingType = 'Auction' | 'Reservation';
+export type ReachSaturationRisk = 'LOW' | 'MODERATE' | 'HIGH';
+export type ReachPlacementId = 'reels' | 'stories' | 'feed' | 'advantage_plus';
+
+export interface ReachPlanInput {
+  planName: string;
+  buyingType: ReachBuyingType;
+  objective: MetaObjectiveId;
+  burstMode: ReachBurstMode;
+  currency: CurrencyCode;
+  totalBudget: number;
+  durationDays: number;
+  audienceSize: number;
+  frequencyCapPerWeek: number;
+  targetLocation: string;
+  placements: ReachPlacementId[];
+}
+
+export interface ReachPlanForecast {
+  dailyBudget: number;
+  estimatedCpm: number;
+  estimatedImpressions: number;
+  estimatedReach: number;
+  estimatedFrequency: number;
+  audiencePenetrationPct: number;
+  saturationRisk: ReachSaturationRisk;
+  estimatedCtrPct: number;
+  estimatedClicks: number;
+  estimatedResults: number;
+  estimatedCostPerResult: number | null;
+  burstVelocityScore: number;
+  dailyBreakdown: Array<{
+    day: number;
+    spend: number;
+    impressions: number;
+    cumulativeReach: number;
+  }>;
+  recommendedCopyName: string;
+  bookingGuidanceEn: string;
+  bookingGuidanceBn: string;
+  bookingGuidanceHi: string;
+}
+
+export interface SavedReachPlan {
+  id: string;
+  createdAt: string;
+  status: 'Draft' | 'Ready to Book' | 'Super Burst Active';
+  input: ReachPlanInput;
+  forecast: ReachPlanForecast;
+}
+
+export interface ReachComparisonScenario {
+  mode: ReachBurstMode;
+  labelEn: string;
+  labelBn: string;
+  labelHi: string;
+  badgeEn: string;
+  input: ReachPlanInput;
+  forecast: ReachPlanForecast;
+}
+
+export type ReachPlannerColumnId =
+  | 'planName'
+  | 'burstMode'
+  | 'buyingType'
+  | 'objective'
+  | 'totalBudget'
+  | 'durationDays'
+  | 'estimatedReach'
+  | 'estimatedImpressions'
+  | 'estimatedFrequency'
+  | 'estimatedCpm';
 
 export type AdPerformanceVerdict =
   | 'SCALE'

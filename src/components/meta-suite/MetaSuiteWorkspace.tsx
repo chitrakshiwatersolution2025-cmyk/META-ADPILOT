@@ -1,14 +1,16 @@
-import { BarChart2, CreditCard, SlidersHorizontal, Users } from 'lucide-react';
+import { BarChart2, CreditCard, Flame, SlidersHorizontal, Users } from 'lucide-react';
 import type { BusinessProfile, CurrencyCode, GuideLanguage } from '../../types/campaign';
 import type {
   AdsReportRowInput,
   AdsReportSummary,
   AiReportReview,
   MetaSuiteTab,
+  SavedReachPlan,
 } from '../../types/metaSuite';
 import { tr } from '../../data/presets';
 import { AdsReportingView } from './AdsReportingView';
 import { CustomAudiencesView } from './CustomAudiencesView';
+import { ReachPlannerView } from './ReachPlannerView';
 import { AdvertisingSettingsView } from './AdvertisingSettingsView';
 import { BillingPaymentsView } from './BillingPaymentsView';
 
@@ -27,6 +29,11 @@ interface MetaSuiteWorkspaceProps {
   reportSummary: AdsReportSummary;
   aiReportReview: AiReportReview | null;
   onAiReportReviewChange: (review: AiReportReview | null) => void;
+  // Reach Planner (Super Burst) state
+  reachPlans: SavedReachPlan[];
+  onReachPlansChange: (plans: SavedReachPlan[]) => void;
+  completedReachStepIds: string[];
+  onToggleReachStepComplete: (id: string) => void;
   // Checklists
   completedAudienceIds: string[];
   onToggleAudienceComplete: (id: string) => void;
@@ -52,6 +59,10 @@ export function MetaSuiteWorkspace({
   reportSummary,
   aiReportReview,
   onAiReportReviewChange,
+  reachPlans,
+  onReachPlansChange,
+  completedReachStepIds,
+  onToggleReachStepComplete,
   completedAudienceIds,
   onToggleAudienceComplete,
   completedSettingIds,
@@ -76,6 +87,11 @@ export function MetaSuiteWorkspace({
       id: 'audiences',
       label: L('কাস্টম অডিয়েন্স', 'कस्टम ऑडियंस', 'Custom Audiences'),
       icon: Users,
+    },
+    {
+      id: 'reach_planner',
+      label: L('রিচ প্ল্যানার · সুপার বার্স্ট', 'रीच प्लानर · सुपर बर्स्ट', 'Reach Planner · Super Burst'),
+      icon: Flame,
     },
     {
       id: 'settings',
@@ -106,15 +122,17 @@ export function MetaSuiteWorkspace({
               ? L('অ্যাডস রিপোর্টিং ও পারফরম্যান্স অডিট', 'ऐड्स रिपोर्टिंग व प्रदर्शन ऑडिट', 'Ads Reporting & Performance Audit')
               : activeTab === 'audiences'
                 ? L('কাস্টম ও লুকঅ্যালাইক অডিয়েন্স', 'कस्टम व लुकअलाइक ऑडियंस', 'Custom & Lookalike Audiences')
-                : activeTab === 'settings'
-                  ? L('অ্যাডভার্টাইজিং সেটিংস গাইড', 'एडवरटाइजिंग सेटिंग्स गाइड', 'Advertising Settings Guide')
-                  : L('বিলিং অ্যান্ড পেমেন্টস গাইড', 'बिलिंग व पेमेंट्स गाइड', 'Billing & Payments Guide')}
+                : activeTab === 'reach_planner'
+                  ? L('রিচ প্ল্যানার — অ্যাডস সুপার বার্স্ট', 'रीच प्लानर — ऐड्स सुपर बर्स्ट', 'Reach Planner — Ads Super Burst')
+                  : activeTab === 'settings'
+                    ? L('অ্যাডভার্টাইজিং সেটিংস গাইড', 'एडवरटाइजिंग सेटिंग्स गाइड', 'Advertising Settings Guide')
+                    : L('বিলিং অ্যান্ড পেমেন্টস গাইড', 'बिलिंग व पेमेंट्स गाइड', 'Billing & Payments Guide')}
           </h1>
           <p className="mt-1 max-w-3xl text-xs leading-relaxed text-[#CBD5E1] sm:text-sm">
             {L(
-              'আসল Meta Ads Manager-এর প্রতিটি টুল (Ads Reporting, Audiences, Advertising Settings, Billing & Payments) ধাপে ধাপে দেখে সেটআপ করুন ও রিপোর্ট জমা দিয়ে এজেন্টের অডিট নিন।',
-              'असली Meta Ads Manager के हर टूल (Ads Reporting, Audiences, Advertising Settings, Billing & Payments) को चरणबद्ध तरीके से सेटअप करें।',
-              'Step-by-step interactive guides for every Meta Ads Manager tool — export & audit Ads Reporting, build Custom Audiences, configure Advertising Settings, and set up Billing & Payments.'
+              'আসল Meta Ads Manager-এর প্রতিটি টুল (Ads Reporting, Audiences, Reach Planner Super Burst, Advertising Settings, Billing & Payments) ধাপে ধাপে দেখে সেটআপ করুন।',
+              'असली Meta Ads Manager के हर टूल (Ads Reporting, Audiences, Reach Planner Super Burst, Advertising Settings, Billing & Payments) को चरणबद्ध तरीके से सेटअप करें।',
+              'Step-by-step interactive guides for every Meta Ads Manager tool — export & audit Ads Reporting, build Custom Audiences, forecast Ads Super Burst Reach Plans, configure Advertising Settings, and set up Billing & Payments.'
             )}
           </p>
         </div>
@@ -173,6 +191,18 @@ export function MetaSuiteWorkspace({
             business={business}
             completedIds={completedAudienceIds}
             onToggleComplete={onToggleAudienceComplete}
+            onAskCoach={onAskCoach}
+          />
+        )}
+
+        {activeTab === 'reach_planner' && (
+          <ReachPlannerView
+            guideLanguage={guideLanguage}
+            business={business}
+            plans={reachPlans}
+            onPlansChange={onReachPlansChange}
+            completedStepIds={completedReachStepIds}
+            onToggleStepComplete={onToggleReachStepComplete}
             onAskCoach={onAskCoach}
           />
         )}

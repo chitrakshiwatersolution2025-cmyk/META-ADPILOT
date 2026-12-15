@@ -375,12 +375,14 @@ export function AdvertisingSettingsView({
         {visibleItems.map((item) => {
           const Icon = item.icon;
           const isDone = completedIds.includes(item.id);
-          const steps =
-            guideLanguage === 'bn'
-              ? item.stepsBn
-              : guideLanguage === 'hi'
-                ? item.stepsHi
-                : item.stepsEn;
+          const steps = item.stepsEn.map((enStep, idx) =>
+            tr(
+              guideLanguage,
+              item.stepsBn[idx] ?? enStep,
+              item.stepsHi[idx] ?? enStep,
+              enStep
+            )
+          );
 
           return (
             <section

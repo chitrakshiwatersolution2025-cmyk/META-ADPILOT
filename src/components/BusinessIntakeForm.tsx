@@ -288,27 +288,28 @@ export function BusinessIntakeForm({
     await onGenerate({ ...form, guideLanguage });
   };
 
-  const howItWorksSteps =
-    guideLanguage === 'bn'
-      ? [
-          'আসল Meta Ads Manager-এর মতো হুবহু ড্যাশবোর্ডে "+ Create" থেকে শুরু করে "Publish" পর্যন্ত প্রতিটি স্ক্রিন দেখানো হবে।',
-          'কোন Objective সিলেক্ট করবেন, কী নাম দেবেন, কোন Location ও Interest বসাবেন—সব এজেন্ট আগে থেকেই তৈরি করে দেবে।',
-          'প্রতিটি ঘরের পাশে "কপি করুন" বাটন থাকবে—ক্লিক করে সরাসরি আপনার আসল Meta Ads-এ পেস্ট করে দিন।',
-          'শেষে আপনার অ্যাড Facebook ও Instagram ফিডে কেমন দেখাবে তার লাইভ প্রিভিউ এবং ফাইনাল চেকলিস্ট পাবেন।',
-        ]
-      : guideLanguage === 'hi'
-        ? [
-            'असली Meta Ads Manager की तरह डैशबोर्ड में "+ Create" से लेकर "Publish" तक हर स्क्रीन स्टेप-बाय-स्टेप दिखाई जाएगी।',
-            'कौन सा Objective चुनना है, क्या नाम लिखना है, कौन सा Location और Interest डालना है—सब एजेंट पहले से तैयार देगा।',
-            'हर बॉक्स के पास "कॉपी करें" बटन होगा—यहाँ से कॉपी करके सीधे असली Meta Ads Manager में पेस्ट कर दें।',
-            'अंत में Facebook और Instagram फीड पर आपका ऐड कैसा दिखेगा उसका लाइव प्रीव्यू और फाइनल चेकलिस्ट मिलेगी।',
-          ]
-        : [
-            'Walk through an interactive mirror of Meta Ads Manager from "+ Create" all the way to "Publish".',
-            'Every screen pre-fills your recommended Objective, Campaign Name, Budget, Audience Interests, and Ad Copy.',
-            'Click "Copy" beside any field and paste directly into your real adsmanager.facebook.com tab.',
-            'Preview how your ad looks on Facebook & Instagram Feeds, then follow the final launch checklist.',
-          ];
+  const howItWorksSteps = [
+    L(
+      'আসল Meta Ads Manager-এর মতো হুবহু ড্যাশবোর্ডে "+ Create" থেকে শুরু করে "Publish" পর্যন্ত প্রতিটি স্ক্রিন দেখানো হবে।',
+      'असली Meta Ads Manager की तरह डैशबोर्ड में "+ Create" से लेकर "Publish" तक हर स्क्रीन स्टेप-बाय-स्टेप दिखाई जाएगी।',
+      'Walk through an interactive mirror of Meta Ads Manager from "+ Create" all the way to "Publish".'
+    ),
+    L(
+      'কোন Objective সিলেক্ট করবেন, কী নাম দেবেন, কোন Location ও Interest বসাবেন—সব এজেন্ট আগে থেকেই তৈরি করে দেবে।',
+      'कौन सा Objective चुनना है, क्या नाम लिखना है, कौन सा Location और Interest डालना है—सब एजेंट पहले से तैयार देगा।',
+      'Every screen pre-fills your recommended Objective, Campaign Name, Budget, Audience Interests, and Ad Copy.'
+    ),
+    L(
+      'প্রতিটি ঘরের পাশে "কপি করুন" বাটন থাকবে—ক্লিক করে সরাসরি আপনার আসল Meta Ads-এ পেস্ট করে দিন।',
+      'हर बॉक्स के पास "कॉपी करें" बटन होगा—यहाँ से कॉपी करके सीधे असली Meta Ads Manager में पेस्ट कर दें।',
+      'Click "Copy" beside any field and paste directly into your real adsmanager.facebook.com tab.'
+    ),
+    L(
+      'শেষে আপনার অ্যাড Facebook ও Instagram ফিডে কেমন দেখাবে তার লাইভ প্রিভিউ এবং ফাইনাল চেকলিস্ট পাবেন।',
+      'अंत में Facebook और Instagram फीड पर आपका ऐड कैसा दिखेगा उसका लाइव प्रीव्यू और फाइनल चेकलिस्ट मिलेगी।',
+      'Preview how your ad looks on Facebook & Instagram Feeds, then follow the final launch checklist.'
+    ),
+  ];
 
   return (
     <div className="mx-auto max-w-[1240px] px-4 py-6 sm:px-6 lg:px-8">

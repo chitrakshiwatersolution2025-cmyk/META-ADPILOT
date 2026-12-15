@@ -1,11 +1,19 @@
 import type { BusinessProfile, GuideLanguage, MetaObjectiveId } from '../types/campaign';
 import { CORE_UI_TRANSLATIONS } from './languages';
+import { getCachedRuntimeTranslation, requestRuntimeTranslation } from '../utils/i18nRuntime';
 
 export function tr(lang: GuideLanguage, bn: string, hi: string, en: string): string {
   if (lang === 'bn') return bn;
   if (lang === 'hi') return hi;
   if (lang === 'en') return en;
-  return CORE_UI_TRANSLATIONS[lang]?.[en] ?? en;
+  const trimmed = en.trim();
+  if (!trimmed) return en;
+  const staticHit = CORE_UI_TRANSLATIONS[lang]?.[trimmed];
+  if (staticHit) return staticHit;
+  const runtimeHit = getCachedRuntimeTranslation(lang, trimmed);
+  if (runtimeHit) return runtimeHit;
+  requestRuntimeTranslation(lang, trimmed);
+  return en;
 }
 
 export interface BusinessPreset {
@@ -292,7 +300,6 @@ export const UI_COPY: Record<GuideLanguage, UiCopyStrings> = {
     recommendedBadge: 'एजेंट रेकमेंडेड',
   },
   ta: {
-    ...EN_UI_COPY,
     appTagline: 'மெட்டா விளம்பர வழிகாட்டி',
     stepIntake: '1. வணிக விவரம்',
     stepDashboard: '2. + Create கிளிக்',
@@ -304,12 +311,22 @@ export const UI_COPY: Record<GuideLanguage, UiCopyStrings> = {
     newBusinessBtn: 'புதிய பிரச்சாரம்',
     copied: 'நகலெடுக்கப்பட்டது',
     copy: 'நகலெடு',
-    agentGuideTab: 'வழிகாட்டி',
+    pasteIntoMeta: 'உண்மையான Meta Ads Manager-இல் ஒட்டவும்:',
+    agentGuideTab: 'படிப்படியான வழிகாட்டி',
     agentChatTab: 'ஏஜென்டிடம் கேள்',
-    recommendedBadge: 'பரிந்துரைக்கப்பட்டது',
+    whatToDoNow: 'இந்தத் திரையில் என்ன செய்ய வேண்டும்',
+    whereInMetaLabel: 'உண்மையான Meta Ads Manager-இல் எங்கே காணலாம்',
+    mistakeToAvoid: 'புதியவர்கள் தவிர்க்க வேண்டிய தவறு',
+    refineThisStep: 'இந்தப் படியை மேம்படுத்து',
+    askPlaceholder: 'எதையும் கேளுங்கள்... (எ.கா. பட்ஜெட் எவ்வளவு?)',
+    openRealMeta: 'Meta Ads திறக்கவும்',
+    copyProgress: 'நகல் முன்னேற்றம்',
+    clickCreateHintTitle: 'படி 1: பச்சை "+ Create" பொத்தானை அழுத்தவும்',
+    clickCreateHintDesc:
+      'உங்கள் உண்மையான Meta Ads Manager-இலும் இந்தப் பச்சை "+ Create" பொத்தானை அழுத்தவும். அடுத்த படியைக் காண இங்கே அழுத்தவும்.',
+    recommendedBadge: 'AI பரிந்துரை',
   },
   te: {
-    ...EN_UI_COPY,
     appTagline: 'మెటా యాడ్స్ గైడెడ్ ఏజెంట్',
     stepIntake: '1. వ్యాపార వివరాలు',
     stepDashboard: '2. + Create క్లిక్',
@@ -321,12 +338,22 @@ export const UI_COPY: Record<GuideLanguage, UiCopyStrings> = {
     newBusinessBtn: 'కొత్త క్యాంపెయిన్',
     copied: 'కాపీ అయింది',
     copy: 'కాపీ చేయండి',
+    pasteIntoMeta: 'నిజమైన Meta Ads Manager లో పేస్ట్ చేయండి:',
     agentGuideTab: 'స్టెప్ గైడ్',
     agentChatTab: 'ఏజెంట్‌ను అడగండి',
-    recommendedBadge: 'సిఫార్సు చేయబడింది',
+    whatToDoNow: 'ఈ స్క్రీన్‌పై ఏమి చేయాలి',
+    whereInMetaLabel: 'నిజమైన Meta Ads Manager లో ఇది ఎక్కడ ఉంటుంది',
+    mistakeToAvoid: 'కొత్తవారు చేయకూడని తప్పు',
+    refineThisStep: 'ఈ స్టెప్‌ను మెరుగుపరచండి',
+    askPlaceholder: 'ఏదైనా అడగండి... (ఉదా. రోజువారీ బడ్జెట్ ఎంత?)',
+    openRealMeta: 'Meta Ads తెరవండి',
+    copyProgress: 'కాపీ ప్రగతి',
+    clickCreateHintTitle: 'స్టెప్ 1: ఆకుపచ్చ "+ Create" బటన్ నొక్కండి',
+    clickCreateHintDesc:
+      'మీ నిజమైన Meta Ads Manager లో కూడా ఇదే ఆకుపచ్చ "+ Create" బటన్ నొక్కండి. తదుపరి స్టెప్ కోసం ఇక్కడ క్లిక్ చేయండి.',
+    recommendedBadge: 'AI సిఫార్సు',
   },
   mr: {
-    ...EN_UI_COPY,
     appTagline: 'मेटा अ‍ॅड्स गाइडेड एजंट',
     stepIntake: '1. व्यवसाय माहिती',
     stepDashboard: '2. + Create क्लिक',
@@ -338,9 +365,20 @@ export const UI_COPY: Record<GuideLanguage, UiCopyStrings> = {
     newBusinessBtn: 'नवीन कॅम्पेन',
     copied: 'कॉपी झाले',
     copy: 'कॉपी करा',
+    pasteIntoMeta: 'खऱ्या Meta Ads Manager मध्ये पेस्ट करा:',
     agentGuideTab: 'स्टेप गाइड',
     agentChatTab: 'एजंटला विचारा',
-    recommendedBadge: 'शिफारस केलेले',
+    whatToDoNow: 'या स्क्रीनवर काय करायचे',
+    whereInMetaLabel: 'खऱ्या Meta Ads Manager मध्ये हे कुठे मिळेल',
+    mistakeToAvoid: 'नवीन लोकांनी टाळावी अशी चूक',
+    refineThisStep: 'हा टप्पा सुधारा / बदला',
+    askPlaceholder: 'काहीही विचारा... (उदा. बजेट किती ठेवावे?)',
+    openRealMeta: 'Meta Ads उघडा',
+    copyProgress: 'कॉपी प्रगती',
+    clickCreateHintTitle: 'टप्पा 1: हिरव्या "+ Create" बटणावर क्लिक करा',
+    clickCreateHintDesc:
+      'तुमच्या खऱ्या Meta Ads Manager मध्येही याच हिरव्या "+ Create" बटणावर क्लिक करा. पुढील टप्प्यासाठी येथे क्लिक करा.',
+    recommendedBadge: 'AI शिफारस',
   },
   es: {
     appTagline: 'Agente Guiado de Meta Ads',
@@ -451,7 +489,6 @@ export const UI_COPY: Record<GuideLanguage, UiCopyStrings> = {
     recommendedBadge: 'AI 推荐',
   },
   de: {
-    ...EN_UI_COPY,
     appTagline: 'Meta Ads Geführter Agent',
     stepIntake: '1. Unternehmensprofil',
     stepDashboard: '2. + Create klicken',
@@ -463,12 +500,22 @@ export const UI_COPY: Record<GuideLanguage, UiCopyStrings> = {
     newBusinessBtn: 'Neue Kampagne',
     copied: 'Kopiert',
     copy: 'Kopieren',
+    pasteIntoMeta: 'Im echten Meta Ads Manager einfügen:',
     agentGuideTab: 'Schritt-Guide',
     agentChatTab: 'Agent fragen',
+    whatToDoNow: 'Was auf diesem Bildschirm zu tun ist',
+    whereInMetaLabel: 'Wo du das im echten Meta Ads Manager findest',
+    mistakeToAvoid: 'Anfängerfehler vermeiden',
+    refineThisStep: 'Diesen Schritt anpassen',
+    askPlaceholder: 'Frag alles... (z. B. Welches Tagesbudget?)',
+    openRealMeta: 'Meta Ads öffnen',
+    copyProgress: 'Kopierfortschritt',
+    clickCreateHintTitle: 'Schritt 1: Klicke auf den grünen "+ Create"-Button',
+    clickCreateHintDesc:
+      'Klicke in deinem echten Meta Ads Manager auf den grünen "+ Create"-Button. Klicke hier für den nächsten Schritt.',
     recommendedBadge: 'KI-Empfehlung',
   },
   ar: {
-    ...EN_UI_COPY,
     appTagline: 'وكيل إعلانات ميتا الإرشادي',
     stepIntake: '1. ملف النشاط',
     stepDashboard: '2. اضغط + Create',
@@ -480,8 +527,19 @@ export const UI_COPY: Record<GuideLanguage, UiCopyStrings> = {
     newBusinessBtn: 'حملة جديدة',
     copied: 'تم النسخ',
     copy: 'نسخ',
+    pasteIntoMeta: 'الصق في Meta Ads Manager الحقيقي:',
     agentGuideTab: 'دليل الخطوات',
     agentChatTab: 'اسأل الوكيل',
+    whatToDoNow: 'ما يجب فعله في هذه الشاشة',
+    whereInMetaLabel: 'أين تجد هذا في Meta Ads Manager الحقيقي',
+    mistakeToAvoid: 'خطأ للمبتدئين يجب تجنبه',
+    refineThisStep: 'تحسين أو تعديل هذه الخطوة',
+    askPlaceholder: 'اسأل أي شيء... (مثلاً: ما الميزانية المناسبة؟)',
+    openRealMeta: 'افتح Meta Ads',
+    copyProgress: 'تقدم النسخ',
+    clickCreateHintTitle: 'الخطوة 1: اضغط على الزر الأخضر "+ Create"',
+    clickCreateHintDesc:
+      'في حساب Meta Ads Manager الحقيقي اضغط على نفس الزر الأخضر "+ Create". اضغط هنا لرؤية الخطوة التالية.',
     recommendedBadge: 'موصى به بالذكاء الاصطناعي',
   },
 };

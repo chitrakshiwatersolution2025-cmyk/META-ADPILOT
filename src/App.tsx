@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import {
   Activity,
   BarChart2,
   BookOpen,
   Check,
   CreditCard,
+  Flame,
   FolderKanban,
   HelpCircle,
   LayoutGrid,
@@ -29,7 +30,12 @@ import type {
   LeadIntelligenceFilters,
   UnitEconomicsInput,
 } from './types/leadIntelligence';
-import type { AdsReportRowInput, AiReportReview, MetaSuiteTab } from './types/metaSuite';
+import type {
+  AdsReportRowInput,
+  AiReportReview,
+  MetaSuiteTab,
+  SavedReachPlan,
+} from './types/metaSuite';
 import { BUSINESS_PRESETS, UI_COPY, tr } from './data/presets';
 import { DEFAULT_GUIDE_LANGUAGE } from './data/languages';
 import { DEFAULT_STRATEGY_SELECTION } from './data/marketingStrategies';
@@ -57,6 +63,7 @@ import { LeadIntelligenceDashboard } from './components/lead-intelligence/LeadIn
 import { MetaSuiteWorkspace } from './components/meta-suite/MetaSuiteWorkspace';
 import { LanguageSelector } from './components/LanguageSelector';
 import { safeParseJsonResponse } from './utils/safeFetchJson';
+import { getI18nRevision, subscribeI18n } from './utils/i18nRuntime';
 
 const STORAGE_KEY = 'adpilot_saved_campaigns_v1';
 const LAST_ACTIVE_KEY = 'adpilot_last_active_campaign_id_v1';
@@ -65,6 +72,7 @@ const INTEL_ECON_KEY = 'adpilot_lead_intel_economics_v1';
 const INTEL_CREATIVE_KEY = 'adpilot_lead_intel_creative_v1';
 const SUITE_REPORT_ROWS_KEY = 'adpilot_meta_suite_report_rows_v1';
 const SUITE_CHECKLISTS_KEY = 'adpilot_meta_suite_checklists_v1';
+const SUITE_REACH_PLANS_KEY = 'adpilot_meta_suite_reach_plans_v1';
 
 const DEFAULT_PROFILE: BusinessProfile = {
   ...BUSINESS_PRESETS[0].profile,
@@ -130,9 +138,16 @@ function readInitialSavedCampaigns(): SavedCampaignRecord[] {
 }
 
 export default function App() {
+  // Re-render cleanly whenever a background translation batch arrives for non-BN/HI/EN languages
+  useSyncExternalStore(subscribeI18n, getI18nRevision);
+
   const [guideLanguage, setGuideLanguage] = useState<GuideLanguage>(DEFAULT_GUIDE_LANGUAGE);
   const [activeWorkspace, setActiveWorkspace] = useState<'campaign' | 'suite' | 'intelligence'>('campaign');
   const [suiteTab, setSuiteTab] = useState<MetaSuiteTab>('reporting');
+
+  useEffect(() => {
+    document.documentElement.lang = guideLanguage;
+  }, [guideLanguage]);
 
   const [savedCampaigns, setSavedCampaigns] = useState<SavedCampaignRecord[]>(readInitialSavedCampaigns);
 
@@ -233,8 +248,18 @@ export default function App() {
   const [targetCpl, setTargetCpl] = useState<string>('');
   const [aiReportReview, setAiReportReview] = useState<AiReportReview | null>(null);
 
+  const [reachPlans, setReachPlans] = useState<SavedReachPlan[]>(() => {
+    try {
+      const raw = localStorage.getItem(SUITE_REACH_PLANS_KEY);
+      return raw ? (JSON.parse(raw) as SavedReachPlan[]) : [];
+    } catch {
+      return [];
+    }
+  });
+
   const [suiteChecklists, setSuiteChecklists] = useState<{
     audiences: string[];
+    reachPlanner: string[];
     settings: string[];
     billing: string[];
   }>(() => {
@@ -243,11 +268,13 @@ export default function App() {
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<{
           audiences: string[];
+          reachPlanner: string[];
           settings: string[];
           billing: string[];
         }>;
         return {
           audiences: Array.isArray(parsed.audiences) ? parsed.audiences : [],
+          reachPlanner: Array.isArray(parsed.reachPlanner) ? parsed.reachPlanner : [],
           settings: Array.isArray(parsed.settings) ? parsed.settings : [],
           billing: Array.isArray(parsed.billing) ? parsed.billing : [],
         };
@@ -255,7 +282,7 @@ export default function App() {
     } catch {
       // ignore
     }
-    return { audiences: [], settings: [], billing: [] };
+    return { audiences: [], reachPlanner: [], settings: [], billing: [] };
   });
 
   const t = UI_COPY[guideLanguage];
@@ -357,7 +384,18 @@ export default function App() {
     }
   }, [suiteChecklists]);
 
-  const toggleSuiteChecklistItem = (group: 'audiences' | 'settings' | 'billing', id: string) => {
+  useEffect(() => {
+    try {
+      localStorage.setItem(SUITE_REACH_PLANS_KEY, JSON.stringify(reachPlans));
+    } catch {
+      // ignore
+    }
+  }, [reachPlans]);
+
+  const toggleSuiteChecklistItem = (
+    group: 'audiences' | 'reachPlanner' | 'settings' | 'billing',
+    id: string
+  ) => {
     setSuiteChecklists((prev) => {
       const list = prev[group];
       const next = list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
@@ -817,6 +855,17 @@ export default function App() {
         </button>
         <button
           type="button"
+          onClick={() => openMetaSuite('reach_planner')}
+          className={`rounded-md px-2.5 py-1 text-xs font-semibold whitespace-nowrap ${
+            activeWorkspace === 'suite' && suiteTab === 'reach_planner'
+              ? 'bg-[#6366F1] text-white'
+              : 'text-[#CBD5E1]'
+          }`}
+        >
+          {tr(guideLanguage, 'সুপার বার্স্ট', 'सुपर बर्स्ट', 'Super Burst')}
+        </button>
+        <button
+          type="button"
           onClick={() => openMetaSuite('settings')}
           className={`rounded-md px-2.5 py-1 text-xs font-semibold whitespace-nowrap ${
             activeWorkspace === 'suite' && suiteTab === 'settings'
@@ -934,6 +983,19 @@ export default function App() {
             </button>
             <button
               type="button"
+              title="Reach Planner — Ads Super Burst"
+              aria-label="Reach Planner — Ads Super Burst"
+              onClick={() => setSuiteTab('reach_planner')}
+              className={`flex h-9 w-9 items-center justify-center rounded-md transition-colors ${
+                suiteTab === 'reach_planner'
+                  ? 'bg-[#F59E0B]/20 text-[#FBBF24]'
+                  : 'text-[#94A3B8] hover:bg-[#1B174D] hover:text-white'
+              }`}
+            >
+              <Flame className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
               title="Advertising Settings"
               aria-label="Advertising Settings"
               onClick={() => setSuiteTab('settings')}
@@ -984,6 +1046,10 @@ export default function App() {
               reportSummary={adsReportSummary}
               aiReportReview={aiReportReview}
               onAiReportReviewChange={setAiReportReview}
+              reachPlans={reachPlans}
+              onReachPlansChange={setReachPlans}
+              completedReachStepIds={suiteChecklists.reachPlanner}
+              onToggleReachStepComplete={(id) => toggleSuiteChecklistItem('reachPlanner', id)}
               completedAudienceIds={suiteChecklists.audiences}
               onToggleAudienceComplete={(id) => toggleSuiteChecklistItem('audiences', id)}
               completedSettingIds={suiteChecklists.settings}
@@ -1200,6 +1266,15 @@ export default function App() {
               className="flex h-9 w-9 items-center justify-center rounded-md text-[#94A3B8] transition-colors hover:bg-[#1B174D] hover:text-white"
             >
               <Users className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              title="Reach Planner — Ads Super Burst"
+              aria-label="Reach Planner — Ads Super Burst"
+              onClick={() => openMetaSuite('reach_planner')}
+              className="flex h-9 w-9 items-center justify-center rounded-md text-[#94A3B8] transition-colors hover:bg-[#1B174D] hover:text-[#FBBF24]"
+            >
+              <Flame className="h-4 w-4" />
             </button>
             <button
               type="button"

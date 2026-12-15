@@ -30,6 +30,7 @@ import {
   useVoiceTyping,
 } from '../hooks/useVoiceTyping';
 import { safeParseJsonResponse } from '../utils/safeFetchJson';
+import { translateTextNow } from '../utils/i18nRuntime';
 
 interface FieldSuggestionResult {
   zoneId: string | null;
@@ -129,6 +130,7 @@ export function FloatingVoiceGuide({
   const lastFocusedInputRef = useRef<HTMLInputElement | HTMLTextAreaElement | null>(null);
   const questionInputRef = useRef('');
   const micPressStartRef = useRef<number | null>(null);
+  const speakSeqRef = useRef(0);
 
   useEffect(() => {
     questionInputRef.current = questionInput;
@@ -176,22 +178,29 @@ export function FloatingVoiceGuide({
   }, []);
 
   const speakText = useCallback(
-    async (text: string, force = false) => {
+    async (text: string, force = false, alreadyLocalized = false) => {
       const clean = text.trim();
       if (!clean) return;
-      setCurrentCaption(clean);
-      lastSpokenTextRef.current = clean;
+
+      const reqSeq = ++speakSeqRef.current;
+      const targetLang = guideLanguage;
+      const localized = alreadyLocalized ? clean : await translateTextNow(clean, targetLang);
+      if (reqSeq !== speakSeqRef.current) return;
+
+      setCurrentCaption(localized);
+      lastSpokenTextRef.current = localized;
 
       if (!voiceEnabled && !force) return;
       if (!audioUnlocked && !force) {
-        pendingIntroRef.current = clean;
+        pendingIntroRef.current = localized;
         return;
       }
 
       stopPlayback();
 
-      const cacheKey = `${guideLanguage}:${clean}`;
+      const cacheKey = `${targetLang}:${localized}`;
       const cachedAudio = await getBrowserCachedAudio(cacheKey);
+      if (reqSeq !== speakSeqRef.current) return;
       if (cachedAudio) {
         await playNaturalWav(cachedAudio);
         return;
@@ -205,12 +214,12 @@ export function FloatingVoiceGuide({
         const res = await fetch('/api/agent/tts', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text: clean, language: guideLanguage }),
+          body: JSON.stringify({ text: localized, language: targetLang }),
           signal: controller.signal,
         });
 
         const parsed = await safeParseJsonResponse<{ audioBase64?: string }>(res);
-        if (controller.signal.aborted) return;
+        if (controller.signal.aborted || reqSeq !== speakSeqRef.current) return;
 
         setIsLoadingAudio(false);
 
@@ -338,7 +347,7 @@ export function FloatingVoiceGuide({
         setQuestionInput('');
 
         if (result.spokenAdvice && voiceEnabled) {
-          void speakText(result.spokenAdvice, true);
+          void speakText(result.spokenAdvice, true, true);
         }
       } catch (err) {
         setSuggestError(
@@ -543,15 +552,18 @@ export function FloatingVoiceGuide({
     if (audioUnlocked && voiceEnabled && pendingIntroRef.current) {
       const queued = pendingIntroRef.current;
       pendingIntroRef.current = null;
-      void speakText(queued, true);
+      void speakText(queued, true, true);
     }
   }, [audioUnlocked, voiceEnabled, speakText]);
 
-  // Introduce each new stage / Meta Suite tab / Intelligence page automatically
+  // Introduce each new stage / Meta Suite tab / Intelligence page / language switch automatically
   useEffect(() => {
     lastSpokenZoneRef.current = null;
     pendingZoneRef.current = null;
+    lastSpokenTextRef.current = '';
+    pendingIntroRef.current = null;
     setActiveZone(null);
+    stopPlayback();
     const intro = getStageIntroScript({
       stage,
       activeWorkspace,
@@ -562,7 +574,7 @@ export function FloatingVoiceGuide({
     });
     const timer = window.setTimeout(() => {
       void speakText(intro);
-    }, 280);
+    }, 220);
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stage, activeWorkspace, suiteTab, guideLanguage, plan?.campaignStep.campaignName]);

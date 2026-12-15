@@ -33,6 +33,13 @@ export function getStageIntroScript(ctx: VoiceContext): string {
           'यह कस्टम और लुकअलाइक ऑडियंस गाइड है! बिना वेबसाइट के भी Facebook Page, Instagram या Video Viewers चुनें—नीचे कॉपी-रेडी नाम और Meta में बनाने के सभी चरण तैयार हैं।',
           'Welcome to Custom & Lookalike Audiences. Pick any source like Facebook Page, Instagram, or Video Viewers below to get a copy-ready Meta name and exact click-by-click steps.'
         );
+      case 'reach_planner':
+        return tr(
+          lang,
+          'এটা Meta Reach Planner — Ads Super Burst হাব! এখানে সবুজ "+ Create plan" বাটনে ক্লিক করে ৩ থেকে ৫ দিনের সুপার বার্স্ট রিচ, ফ্রিকোয়েন্সি ও CPM আগে থেকেই হিসাব করে তুলনা করুন।',
+          'यह Meta Reach Planner — Ads Super Burst हब है! हरे "+ Create plan" बटन से 3 से 5 दिन का सुपर बर्स्ट रीच, फ्रीक्वेंसी और CPM पहले ही तुलना करें।',
+          'Welcome to Reach Planner — Ads Super Burst! Click the green Create plan button to forecast and compare 3-to-5 day Super Burst reach, frequency, and CPM before spending.'
+        );
       case 'settings':
         return tr(
           lang,
@@ -499,6 +506,34 @@ export function getZoneHoverScript(zone: string, ctx: VoiceContext): string | nu
         'पेमेंट फेल, UPI पेंडिंग या अकाउंट रिस्ट्रिक्शन होने पर किसी भी प्रश्न पर क्लिक करके तुरंत समाधान देखें।',
         'Click any common payment error here to see the exact fix for failed cards, pending UPI funds, or billing reviews.'
       );
+    case 'suite-reach-toolbar':
+      return tr(
+        lang,
+        'আসল Meta Reach Planner-এর মতোই এখান থেকে সব সেভ করা প্ল্যান দেখুন, ১০টি কলাম বদলান, সার্চ করুন বা সবুজ "+ Create plan" ক্লিক করে নতুন Super Burst বানান।',
+        'असली Meta Reach Planner की तरह यहाँ से सभी प्लान देखें, 10 कॉलम बदलें, सर्च करें या हरे "+ Create plan" से नया Super Burst बनाएं।',
+        'Just like real Meta Reach Planner, view saved plans, toggle all 10 columns, search, or click green Create plan to launch a Super Burst.'
+      );
+    case 'suite-reach-builder':
+      return tr(
+        lang,
+        'এখান থেকে ৩-দিন বা ৫-দিনের Super Burst প্রিসেট বেছে বাজেট, অডিয়েন্স সাইজ ও ফ্রিকোয়েন্সি দিন—ডান পাশে সাথে সাথেই রিচ, CPM ও ডেইলি কার্ভ দেখাবে।',
+        'यहाँ से 3-दिन या 5-दिन का Super Burst प्रीसेट चुनें—दाईं ओर तुरंत अनुमानित रीच, CPM और डेली कर्व दिखेगा।',
+        'Pick a 3-day or 5-day Super Burst preset and adjust budget, audience size, and frequency to forecast reach, CPM, and daily acceleration live.'
+      );
+    case 'suite-reach-compare':
+      return tr(
+        lang,
+        'একই বাজেটে Super Burst, Balanced আর Evergreen—কোনটায় সবচেয়ে বেশি রিচ বা কম CPM আসবে তা এখানে পাশাপাশি তুলনা করুন।',
+        'एक ही बजट में Super Burst, Balanced और Evergreen में से किसमें बेहतर रीच और कम CPM मिलेगा, यहाँ तुलना करें।',
+        'Compare Super Burst vs Balanced vs Evergreen side-by-side on the exact same budget to pick your winning reach strategy before booking.'
+      );
+    case 'suite-reach-steps':
+      return tr(
+        lang,
+        'এই ৬টি ধাপ দেখে আসল Meta Business Suite Reach Planner-এ আপনার Super Burst প্ল্যান বুক ও চালু করে টিক দিন।',
+        'इन 6 चरणों को देखकर असली Meta Business Suite Reach Planner में अपना Super Burst सेटअप करें।',
+        'Follow these 6 numbered steps to recreate and launch your Ads Super Burst inside real Meta Business Suite Reach Planner.'
+      );
 
     default:
       return null;
@@ -572,6 +607,14 @@ export function getZoneDisplayLabel(zone: string | null, lang: GuideLanguage): s
       return tr(lang, 'বিলিং সেটআপ চেকলিস্ট', 'बिलिंग सेटअप चेकलिस्ट', 'Billing Setup Steps');
     case 'suite-billing-errors':
       return tr(lang, 'পেমেন্ট সমস্যা সমাধান', 'पेमेंट समस्या समाधान', 'Payment Troubleshooting');
+    case 'suite-reach-toolbar':
+      return tr(lang, 'রিচ প্ল্যানার টুলবার', 'रीच प्लानर टूलबार', 'Reach Planner Toolbar');
+    case 'suite-reach-builder':
+      return tr(lang, 'অ্যাডস সুপার বার্স্ট বিল্ডার', 'ऐड्स सुपर बर्स्ट बिल्डर', 'Ads Super Burst Builder');
+    case 'suite-reach-compare':
+      return tr(lang, 'সিনারিও তুলনা (Super Burst)', 'सिनेरियो तुलना (Super Burst)', 'Super Burst Comparison');
+    case 'suite-reach-steps':
+      return tr(lang, 'Reach Planner সেটআপ ধাপ', 'Reach Planner सेटअप चरण', 'Reach Planner Setup Steps');
     default:
       return tr(lang, 'বর্তমান ধাপ (Meta Ads)', 'मौजूदा स्टेप (Meta Ads)', 'Current Meta Ads Field');
   }

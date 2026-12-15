@@ -9,6 +9,7 @@ export type ContentStrategyId =
 export type BudgetStrategyId =
   | 'abo_test_cbo_scale'
   | 'advantage_cbo_consolidated'
+  | 'super_burst_flash_scale'
   | 'local_daily_pacing';
 
 export type RetargetingLayerId =
@@ -159,6 +160,22 @@ export const BUDGET_STRATEGIES: StrategyCardOption<BudgetStrategyId>[] = [
     bestForBn: 'সহজ সেটআপ ও মাঝারি/বড় বাজেট',
     bestForHi: 'आसान सेटअप और मीडियम/बड़ा बजट',
     bestForEn: 'Clean low-maintenance Advantage+ scaling',
+  },
+  {
+    id: 'super_burst_flash_scale',
+    titleBn: 'অ্যাডস সুপার বার্স্ট (৩–৫ দিন দ্রুত রিচ ও ফ্ল্যাশ অফার ব্লিটজ)',
+    titleHi: 'ऐड्स सुपर बर्स्ट (3–5 दिन तेज़ रीच व फ्लैश ऑफर ब्लिट्ज़)',
+    titleEn: 'Ads Super Burst (3–5 Day High-Velocity Flash Blitz)',
+    whyItWorksBn:
+      'ফ্ল্যাশ সেল, নতুন লঞ্চ, ইভেন্ট বা উইকেন্ড অফারে ধীরে বাজেট খরচ না করে ৩–৫ দিনে বেশি বাজেট + Reels/Stories/Feed একসাথে চালিয়ে দ্রুত সর্বোচ্চ রিচ ও লিড তোলার পদ্ধতি। Reach Planner দিয়ে আগে থেকেই রিচ ও ফ্রিকোয়েন্সি হিসাব করে নেওয়া যায়।',
+    whyItWorksHi:
+      'फ्लैश सेल, लॉन्च या वीकेंड ऑफर में 3–5 दिनों के भीतर Reels + Stories + Feed पर तेज़ बजट लगाकर अधिकतम रीच और लीड्स लाने की रणनीति।',
+    whyItWorksEn:
+      'Concentrates budget into a 3–5 day high-velocity push across Reels, Stories, and Feed for launches, flash offers, and events—modeled beforehand in Meta Reach Planner.',
+    maxRunDays: 'Burst 3–5 days sharp · Rotate fresh creative hooks on Day 6',
+    bestForBn: 'লঞ্চ, ফ্ল্যাশ সেল, ইভেন্ট ও দ্রুত লিড স্পাইক',
+    bestForHi: 'लॉन्च, फ्लैश सेल, इवेंट और तेज़ लीड स्पाइक',
+    bestForEn: 'Launches, flash sales, weekend offers & rapid reach spikes',
   },
   {
     id: 'local_daily_pacing',

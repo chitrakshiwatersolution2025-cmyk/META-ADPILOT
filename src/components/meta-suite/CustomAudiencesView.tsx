@@ -144,12 +144,14 @@ export function CustomAudiencesView({
     [selectedSource, business.companyName, retentionDays, useCase, countryCode]
   );
 
-  const activeSteps =
-    guideLanguage === 'bn'
-      ? blueprint.stepsBn
-      : guideLanguage === 'hi'
-        ? blueprint.stepsHi
-        : blueprint.stepsEn;
+  const activeSteps = blueprint.stepsEn.map((enStep, idx) =>
+    tr(
+      guideLanguage,
+      blueprint.stepsBn[idx] ?? enStep,
+      blueprint.stepsHi[idx] ?? enStep,
+      enStep
+    )
+  );
 
   const isSourceDone = completedIds.includes(selectedSource);
 
